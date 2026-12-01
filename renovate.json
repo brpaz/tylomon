@@ -7,16 +7,12 @@
   "rangeStrategy": "pin",
   "packageRules": [
     {
-      "matchManagers": [
-        "cargo"
-      ],
+      "matchManagers": ["cargo"],
       "groupName": "rust dependencies",
       "automerge": false
     },
     {
-      "matchManagers": [
-        "dockerfile"
-      ],
+      "matchManagers": ["dockerfile"],
       "groupName": "docker",
       "automerge": false
     }

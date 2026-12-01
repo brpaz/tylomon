@@ -65,6 +65,12 @@
       "matchManagers": ["dockerfile"],
       "groupName": "docker",
       "automerge": false
+    },
+    {
+      "description": "Digest updates have no release timestamp, which keeps minimumReleaseAge pending",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["digest", "pin", "pinDigest"],
+      "minimumReleaseAge": null
     }
   ],
   "lockFileMaintenance": {

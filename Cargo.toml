@@ -29,7 +29,7 @@ etherparse = "=0.21.2"
 
 # HTTP parsing
 httparse = "=1.10.1"
-fluke-hpack = "=0.3.1"
+loona-hpack = "=0.4.3"
 flate2 = "=1.2.0"
 brotli = "=9.1.6"
 

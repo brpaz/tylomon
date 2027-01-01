@@ -329,7 +329,7 @@ fn h2_frame(kind: u8, flags: u8, stream: u32, payload: &[u8]) -> Vec<u8> {
     frame
 }
 
-fn h2_headers(encoder: &mut fluke_hpack::Encoder, headers: &[(&str, &str)]) -> Vec<u8> {
+fn h2_headers(encoder: &mut loona_hpack::Encoder, headers: &[(&str, &str)]) -> Vec<u8> {
     encoder.encode(headers.iter().map(|(n, v)| (n.as_bytes(), v.as_bytes())))
 }
 
@@ -349,8 +349,8 @@ fn replay_decodes_a_grpc_call() {
     let mut w = PcapWriter::create(&path);
     let client = (CLIENT, 40020);
     let server = (SERVER, 9000);
-    let mut client_encoder = fluke_hpack::Encoder::new();
-    let mut server_encoder = fluke_hpack::Encoder::new();
+    let mut client_encoder = loona_hpack::Encoder::new();
+    let mut server_encoder = loona_hpack::Encoder::new();
 
     // The preface is often sent in a segment of its own.
     w.segment(

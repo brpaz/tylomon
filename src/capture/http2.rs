@@ -8,7 +8,7 @@
 
 use std::collections::HashMap;
 
-use fluke_hpack::Decoder;
+use loona_hpack::Decoder;
 
 use crate::capture::protobuf::decode_raw;
 use crate::capture::stream::FlowKey;
@@ -720,7 +720,7 @@ impl H2Tracker {
 
 #[cfg(test)]
 mod tests {
-    use fluke_hpack::Encoder;
+    use loona_hpack::Encoder;
 
     use super::*;
 
@@ -808,6 +808,14 @@ mod tests {
                 .is_none()
         );
         assert!(tracker.process(&flow(), &settings(), 0).is_none());
+    }
+
+    #[test]
+    fn truncated_table_size_update_does_not_panic() {
+        let mut wire = Wire::new();
+        // A dynamic table size update whose integer continuation is missing.
+        let (_, done) = wire.client(&headers_frame(1, FLAG_END_STREAM, &[0x3f]), 2_000_000);
+        assert!(done.is_empty());
     }
 
     #[test]

@@ -1,6 +1,6 @@
 [package]
 name = "tylomon"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "Monitor HTTP, gRPC and PostgreSQL traffic between Docker containers"
 license = "MIT"
